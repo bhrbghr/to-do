@@ -1,0 +1,6 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];rankdir=LR;node[shape=plaintext];
+u[label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD><U>u : User</U></TD></TR><TR><TD>id = 1<BR/>username = sara<BR/>passwordHash = &quot;salt:hash&quot;</TD></TR></TABLE>>];
+l[label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD><U>l : TodoList</U></TD></TR><TR><TD>id = 1<BR/>ownerId = 1<BR/>name = uni</TD></TR></TABLE>>];
+t[label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD><U>t : Task</U></TD></TR><TR><TD>id = 1<BR/>listId = 1<BR/>title = midterm<BR/>priority = HIGH<BR/>dueDate = null<BR/>done = false</TD></TR></TABLE>>];
+u->l->t[dir=none];
+}
