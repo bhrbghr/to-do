@@ -1,106 +1,214 @@
-# ToDo CLI (Java 17+)
+# ToDo CLI — Java Task Management System
 
-## ساختار پروژه
+## Project Overview
+
+ToDo CLI is a command-line task management application developed in Java 17+. It allows users to register and log in, organize tasks into separate lists, and manage their tasks.
+
+The project was initially implemented in a simpler structure and then refactored into a layered architecture to improve separation of concerns, maintainability, and testability.
+
+## Features
+
+- User registration and login
+- Password hashing
+- Creating and deleting task lists
+- Adding, editing, and deleting tasks
+- Setting task priorities and due dates
+- Marking tasks as completed or incomplete
+- Viewing tasks and identifying overdue tasks
+- User session management
+
+## Requirements
+
+- Java Development Kit (JDK) 17 or later
+- A terminal or command-line environment
+
+No external libraries or build tools are required.
+
+## Project Structure
 
 ```text
 .
 ├── src/
 │   └── todo/
 │       ├── Main.java
-│       ├── cli/            # دریافت ورودی و نمایش خروجی
-│       ├── model/          # موجودیت‌ها و مقدارها (User, TodoList, Task, Priority)
-│       ├── repository/     # واسط‌های مخزن، DataAccessException و پیاده‌سازی‌های درون‌حافظه‌ای
-│       └── service/        # منطق کاربردی و بررسی قوانین (Auth, List, Task, Session)
-├── initial/                # نسخهٔ اولیه پیش از بازطراحی
+│       ├── cli/             # Command-line input and output
+│       ├── model/           # User, TodoList, Task, and Priority
+│       ├── repository/      # Repository interfaces and in-memory implementations
+│       └── service/         # Application logic and business rules
+├── initial/                 # Original implementation before refactoring
 ├── test/
-│   └── todo/               # آزمون‌های سرویس (Tests.java) و خط فرمان (CliTests.java)
+│   └── todo/
+│       ├── Tests.java       # Service-level tests
+│       └── CliTests.java    # Command-line tests
 ├── docs/
-│   ├── behavior/           # سناریو و خروجی‌های مقایسه دو نسخه
-│   ├── diagrams/           # فایل‌های منبع و تصویر نمودارها
-│   └── report.pdf          # گزارش نهایی پروژه
+│   ├── behavior/            # Scenario and outputs for behavioral comparison
+│   ├── diagrams/            # Diagram source files and rendered diagrams
+│   └── report.pdf           # Final project report
 ├── .gitignore
 └── README.md
 ```
 
-## اجرا
+## Architecture
+
+The refactored implementation follows a layered architecture:
+
+- **CLI Layer:** Handles user input and displays application output.
+- **Service Layer:** Implements application logic, validates operations, and enforces business rules.
+- **Repository Layer:** Defines data access interfaces and provides in-memory implementations.
+- **Model Layer:** Contains the main domain objects, including `User`, `TodoList`, `Task`, and `Priority`.
+
+The `Main` class initializes the repositories and services and injects their dependencies into the CLI.
+
+## Build and Run
+
+From the project root, compile the source files:
 
 ```bash
+rm -rf out
+mkdir -p out
 javac -encoding UTF-8 -d out $(find src -name '*.java')
+```
+
+Run the application:
+
+```bash
 java -cp out todo.Main
 ```
 
-## ساخت و اجرای JAR
+## Create and Run an Executable JAR
+
+After compiling the project, create an executable JAR:
 
 ```bash
 jar --create --file todo.jar --main-class todo.Main -C out .
+```
+
+Run it with:
+
+```bash
 java -jar todo.jar
 ```
 
-(فقط `out` حاصل از کامپایل `src` را بسته‌بندی کنید؛ پیش از آن `out` قبلی را پاک کنید.)
+Make sure that the `out` directory contains only the compiled classes from the final implementation in `src`.
 
-## قرارداد مخزن‌ها
+## Design Principles
 
-- در خطای دسترسی به داده، متدها `DataAccessException` می‌دهند.
-- `findById` و `findByUsername`: نبودن مورد یعنی `Optional` خالی.
-- `findByOwner` و `findByList`: نبودن مورد یعنی لیست خالی؛ به ترتیب شناسه.
-- `save` مورد جدید را اضافه یا مورد هم‌شناسه را جایگزین می‌کند.
+The refactored implementation applies the following SOLID principles:
 
-## ساختار و مسئولیت‌ها
+- **Single Responsibility Principle (SRP):** Input/output handling, business logic, and data access are separated into different layers.
+- **Open/Closed Principle (OCP):** Repository and password-hashing implementations can be replaced without changing the services that depend on their interfaces.
+- **Liskov Substitution Principle (LSP):** Repository implementations are expected to follow the contracts defined by their interfaces.
+- **Interface Segregation Principle (ISP):** Separate, focused interfaces are used for users, lists, and tasks.
+- **Dependency Inversion Principle (DIP):** Services depend on abstractions and receive their dependencies through constructors.
 
-| داستان | cli | service | repository |
-|---|---|---|---|
-| 1–3 | ورودی حساب | AuthService، Session | UserRepository |
-| 4–6 | ورودی و نمایش فهرست | ListService | List, Task |
-| 7–12 | ورودی، تأیید، نمایش | TaskService | Task, List |
+Password hashing is separated behind the `PasswordHasher` interface, with `Pbkdf2Hasher` providing the implementation.
 
-## SOLID
+## Repository Contracts
 
-- **SRP:** ورودی/خروجی، قانون‌ها و ذخیره‌سازی جدا هستند.
-- **OCP و DIP:** مخزن و هش از طریق interface و سازنده تزریق می‌شوند.
-- **LSP:** هر پیاده‌سازی باید قرارداد مستندشده‌ی مخزن را رعایت کند.
-- **ISP:** برای هر داده یک interface کوچک در نظر گرفته شده است.
+The repository interfaces define the following behavior:
 
-## فرض‌ها
+- `findById` and `findByUsername` return an empty `Optional` when the requested item does not exist.
+- `findByOwner` returns an empty list when the user has no lists.
+- `findByList` returns an empty list when the list has no tasks.
+- `save` inserts a new item or replaces an existing item with the same identifier.
+- The in-memory list and task repositories return matching items in ID order.
 
-- نام کاربری و نام فهرست به بزرگی/کوچکی حروف حساس‌اند.
-- داده‌ها با بسته‌شدن برنامه پاک می‌شوند.
+`DataAccessException` is used to represent data-access errors handled by the CLI.
 
-## Git
+## Testing
+
+The project includes service-level and command-line tests.
+
+Compile the source and test files:
 
 ```bash
-git switch -c develop
-git switch -c feature/domain   # هر مرحله یک شاخه و یک Pull Request به develop
-git commit -m "docs: add domain model"
-# در پایان، نسخهٔ نهایی از develop به main ادغام می‌شود
+rm -rf out
+mkdir -p out
+javac -encoding UTF-8 -d out $(find src test -name '*.java')
 ```
 
-## آزمون
+Run the service tests:
 
 ```bash
-javac -encoding UTF-8 -d out $(find src test -name '*.java')
 java -cp out todo.Tests
+```
+
+Run the CLI tests:
+
+```bash
 java -cp out todo.CliTests
 ```
 
-گزارش در `docs/report.pdf` و منبع نمودارها در `docs/diagrams/` است.
+The tests cover authentication, password hashing, list and task operations, validation, session handling, and command-line behavior.
 
-## Baseline
+## Initial Version and Refactoring
 
-نسخه‌ی اولیه در پوشه‌ی `initial` و نسخه‌ی نهایی در پوشه‌ی `src` قرار دارد. نسخه‌ی نهایی بازطراحی نسخه‌ی اولیه مطابق معماری لایه‌ای و اصول SOLID است.
+The `initial/` directory contains the original implementation, while `src/` contains the refactored version.
 
-## زبان پیام‌ها
+The refactoring reorganizes the application into separate layers and introduces repository interfaces and dependency injection to improve modularity and testability.
 
-پیام‌های برنامه انگلیسی‌اند. معادل عبارت‌های صورت تمرین:
+## Behavioral Comparison
 
-| صورت تمرین | خروجی برنامه |
-|---|---|
-| مورد یافت نشد | Item not found |
-| بدون مهلت | No due date |
+The `docs/behavior/` directory contains:
 
-## مقایسه‌ی رفتار دو نسخه
+- `scenario.txt`: The input scenario used to test both implementations.
+- `initial-output.txt`: The recorded output of the original implementation.
+- `final-output.txt`: The recorded output of the refactored implementation.
 
-سناریو و خروجی‌ها در `docs/behavior/` هستند. هر نسخه را جدا کامپایل کنید و همان `scenario.txt` را به آن بدهید:
+To reproduce the comparison, compile and run each implementation separately using the same scenario.
+
+Original implementation:
 
 ```bash
-java -cp out todo.Main < docs/behavior/scenario.txt
+rm -rf out-initial
+mkdir -p out-initial
+javac -encoding UTF-8 -d out-initial \
+  $(find initial -name '*.java')
+java -cp out-initial todo.Main \
+  < docs/behavior/scenario.txt
 ```
+
+Refactored implementation:
+
+```bash
+rm -rf out
+mkdir -p out
+javac -encoding UTF-8 -d out \
+  $(find src -name '*.java')
+java -cp out todo.Main \
+  < docs/behavior/scenario.txt
+```
+
+The generated outputs can be compared with the corresponding recorded output files in `docs/behavior/`.
+
+## Assumptions and Limitations
+
+- Usernames and list names are case-sensitive.
+- Data is stored in memory and is lost when the application terminates.
+- The application does not use a persistent database.
+
+## Git Workflow
+
+The project uses the following branch workflow:
+
+- `main` contains the final version.
+- `develop` is used for integration.
+- Separate branches are created for individual development stages.
+- Changes are merged into `develop` through Pull Requests.
+- The completed version is merged into `main` through a Pull Request.
+
+Commit messages follow the required format:
+
+```text
+<type>: <short summary>
+```
+
+The summary is written in English using the imperative form. Supported types include `init`, `feat`, `fix`, `style`, `refactor`, `docs`, `test`, and `chore`.
+
+## Documentation
+
+The following documentation is included in the `docs/` directory:
+
+- `report.pdf`: Final project report.
+- `diagrams/`: Diagram source files and their rendered images.
+- `behavior/`: Behavioral comparison scenario and output files.
