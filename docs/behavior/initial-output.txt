@@ -1,0 +1,88 @@
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: Password must be at least 8 characters
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: Account created
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: Username already exists
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: Wrong username or password
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: You have no lists
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List name: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List name: You already have a list with this name
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: 1 | uni | remaining: 0
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: This list is empty
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: Title: Priority 1)Low 2)Medium 3)High: Due date YYYY-MM-DD or empty: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: Title: Priority 1)Low 2)Medium 3)High: Due date YYYY-MM-DD or empty: Title must be 1 to 80 characters
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: 1 | exam | High | 2099-01-01 | Not done
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: List is not empty and cannot be deleted
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Title (empty = keep): Priority 1/2/3 (empty = keep): Due date (empty = keep, - = remove): 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Done? y/n: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Done? y/n: Task is already in this status
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Title (empty = keep): Priority 1/2/3 (empty = keep): Due date (empty = keep, - = remove): A completed task cannot be edited
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: No overdue tasks
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Delete? y/n: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: 1 | final | Low | No due date | Done
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Delete? y/n: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: This list is empty
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List name: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: 
+1)Register 2)Login 0)Exit
+Choice: Please log in first
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: Account created
+
+1)Register 2)Login 0)Exit
+Choice: Username: Password: 
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: Item not found
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: List ID: Item not found
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: Task ID: Item not found
+
+3)Logout 4)New list 5)Lists 6)Delete list 7)Add task 8)Tasks 9)Edit task 10)Status 11)Delete task 12)Overdue 0)Exit
+Choice: 
