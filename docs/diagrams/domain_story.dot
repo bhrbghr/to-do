@@ -1,0 +1,15 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];rankdir=LR;ranksep=2.2;G[label="مهمان\n(Actor)"];U[label="کاربر\n(Actor)"];
+A[shape=note,label="حساب کاربری"];L[shape=note,label="فهرست"];T[shape=note,label="کار"];O[shape=note,label="کارهای عقب‌افتاده"];
+G->A[label="1 ثبت‌نام می‌کند"];
+G->A[label="2 وارد می‌شود"];
+U->A[label="3 خارج می‌شود"];
+U->L[label="4 ایجاد می‌کند"];
+U->L[label="5 مشاهده می‌کند"];
+U->L[label="6 حذف می‌کند (خالی)"];
+U->T[label="7 می‌افزاید"];
+U->T[label="8 مشاهده می‌کند"];
+U->T[label="9 ویرایش می‌کند"];
+U->T[label="10 وضعیت را تغییر می‌دهد"];
+U->T[label="11 تأیید و حذف می‌کند"];
+U->O[label="12 مشاهده می‌کند"];
+}

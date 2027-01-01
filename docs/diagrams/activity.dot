@@ -1,0 +1,3 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];
+s[shape=circle,style=filled,fillcolor=black,label="",width=.2];e[shape=doublecircle,style=filled,fillcolor=black,label="",width=.15];node[style=rounded];a[label="دریافت شناسه"];d1[shape=diamond,label="مالک؟"];d2[shape=diamond,label="انجام‌نشده؟"];b[label="دریافت مقادیر"];d3[shape=diamond,label="معتبر؟"];ok[label="ذخیره"];no[label="نمایش خطا"];m[shape=diamond,label=""];er[shape=diamond,label=""];er->no;s->a->d1;d2->d3[label="بله"];d1->b[label="بله"];d1->er[label="خیر"];b->d2;d2->er[label="خیر"];d3->ok[label="بله"];d3->er[label="خیر"];ok->m;no->m;m->e;
+}
