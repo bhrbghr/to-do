@@ -1,0 +1,14 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];
+rankdir=LR;
+Cli[shape=record,label="{Cli|+ Cli(Session, AuthService, ListService, TaskService)\l+ run()\l}"];
+AS[shape=record,label="{AuthService|+ AuthService(UserRepository, PasswordHasher, Session)\l+ register(username: String, password: String)\l+ login(username: String, password: String)\l}"];
+LS[shape=record,label="{ListService|+ ListService(ListRepository, TaskRepository, Session)\l+ create(name: String)\l+ summaries(): List\<ListSummary\>\l+ delete(id: long)\l}"];
+TS[shape=record,label="{TaskService|+ TaskService(TaskRepository, ListRepository, Session, Clock)\l+ add(listId, title, priority, due)\l+ inList(listId): List\<Task\>\l+ edit(id, title, priority, changeDue, due)\l+ setDone(id, done)\l+ get(id): Task\l+ delete(id)\l+ overdue(): List\<OverdueTask\>\l}"];
+Session[shape=record,label="{Session|+ isLoggedIn(): boolean\l+ end()\l}"];
+PH[shape=record,label="{«interface» PasswordHasher|+ hash(password: String): String\l+ matches(password: String, hash: String): boolean\l}"];
+PB[label="Pbkdf2Hasher"];
+UR[shape=box,label="«interface»\nUserRepository"];
+LR[shape=box,label="«interface»\nListRepository"];
+TR[shape=box,label="«interface»\nTaskRepository"];
+edge[arrowhead=vee];Cli->AS;Cli->LS;Cli->TS;Cli->Session;AS->Session;LS->Session;TS->Session;AS->PH;AS->UR;LS->LR;LS->TR;TS->TR;TS->LR;edge[style=dashed,dir=back,arrowtail=onormal];PH->PB;
+}

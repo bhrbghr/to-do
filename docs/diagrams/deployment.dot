@@ -1,0 +1,3 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];
+subgraph cluster_pc{label="«device» PC";subgraph cluster_jvm{label="«executionEnvironment» JVM 17+";a[shape=note,label="«artifact»\ntodo.jar"];}}
+}

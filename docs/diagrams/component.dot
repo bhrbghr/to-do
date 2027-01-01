@@ -1,0 +1,3 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];
+rankdir=LR;node[shape=component];Main;cli;service;repository;model;edge[style=dashed,arrowhead=vee];Main->cli;Main->service;Main->repository;cli->service[label="services"];cli->model;cli->repository[label="DataAccessException"];service->repository[label="interfaces"];service->model;repository->model;
+}
