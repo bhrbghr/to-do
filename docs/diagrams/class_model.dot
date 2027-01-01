@@ -1,0 +1,13 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=.3];node[fontname="DejaVu Sans",shape=box,fontsize=11];edge[fontname="DejaVu Sans",fontsize=10];
+rankdir=LR;
+User[shape=record,label="{«entity» User|- id: long\l- username: String\l- passwordHash: String\l}"];
+TodoList[shape=record,label="{«entity» TodoList|- id: long\l- ownerId: long\l- name: String\l}"];
+Task[shape=record,label="{«entity» Task|- id: long\l- listId: long\l- title: String\l- priority: Priority\l- dueDate: LocalDate [0..1]\l- done: boolean\l|+ withDone(value: boolean): Task\l+ isOverdue(today: LocalDate): boolean\l}"];
+UR[shape=record,label="{«interface» UserRepository|+ nextId(): long\l+ save(user: User): void\l+ findByUsername(username: String): Optional\<User\>\l}"];
+LR[shape=record,label="{«interface» ListRepository|+ nextId(): long\l+ save(list: TodoList): void\l+ delete(id: long): void\l+ findById(id: long): Optional\<TodoList\>\l+ findByOwner(ownerId: long): List\<TodoList\>\l}"];
+TR[shape=record,label="{«interface» TaskRepository|+ nextId(): long\l+ save(task: Task): void\l+ delete(id: long): void\l+ findById(id: long): Optional\<Task\>\l+ findByList(listId: long): List\<Task\>\l}"];
+IU[label="InMemoryUserRepository"];
+IL[label="InMemoryListRepository"];
+IT[label="InMemoryTaskRepository"];
+edge[arrowhead=none];User->TodoList[taillabel="1",headlabel="0..*"];TodoList->Task[taillabel="1",headlabel="0..*"];edge[arrowhead=onormal,style=dashed,dir=back,arrowtail=onormal];UR->IU;LR->IL;TR->IT;
+}
